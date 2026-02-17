@@ -1,0 +1,73 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Parent",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/fork_example",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "GDBINIT",
+                    "value": "${workspaceFolder}/.gdbinit_parent"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set follow-fork-mode parent",
+                    "text": "set follow-fork-mode parent",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Detach on fork",
+                    "text": "set detach-on-fork on",
+                    "ignoreFailures": false
+                }
+            ]
+        },
+        {
+            "name": "Debug Child",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/fork_example",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "GDBINIT",
+                    "value": "${workspaceFolder}/.gdbinit_child"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set follow-fork-mode child",
+                    "text": "set follow-fork-mode child",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Detach on fork",
+                    "text": "set detach-on-fork on",
+                    "ignoreFailures": false
+                }
+            ]
+        }
+    ]
+}
